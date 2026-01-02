@@ -1,95 +1,86 @@
-/* ---------- 全域樣式 ---------- */
+/* ===== CSS 變數（預設淺色）===== */
+:root {
+  --bg: #fff7d6;
+  --text: #333;
+  --panel: #ffffff;
+  --accent: #ff9f68;
+  --accent2: #ff6aa2;
+  --nav: linear-gradient(90deg, #ff9f68, #ff6aa2);
+}
+
+/* ===== 深色模式（按鈕切換）===== */
+body.dark-mode {
+  --bg: #1f1f2e;
+  --text: #f3f3f3;
+  --panel: #2a2a3d;
+  --accent: #ff9f68;
+  --accent2: #ff6aa2;
+  --nav: linear-gradient(90deg, #3a3a5e, #2a2a3d);
+}
+
 body {
-  font-family: "Noto Sans TC", sans-serif;
   margin: 0;
-  padding: 0;
-  background-color: #f0f0f0;
-  color: #161616;
-  transition: background 0.4s, color 0.4s;
+  font-family: "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  transition: 0.4s;
 }
 
-/* 深色模式 */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #121212;
-    color: #f0f0f0;
-  }
-}
-
-/* ---------- 導覽列 ---------- */
+/* 導覽列 */
 .topnav {
   display: flex;
   justify-content: center;
-  background-color: #04AA6D;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  background: var(--nav);
+  padding: 12px 0;
 }
 
 .topnav a {
-  color: white;
-  text-align: center;
-  padding: 14px 20px;
+  color: #fff;
+  padding: 12px 20px;
+  margin: 0 6px;
+  border-radius: 999px;
   text-decoration: none;
-  font-size: 17px;
   transition: 0.3s;
 }
 
 .topnav a:hover {
-  background-color: rgba(255,255,255,0.2);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(255,150,180,0.6);
 }
 
 .topnav a.active {
-  background-color: #ff6a00;
-  border-radius: 6px;
+  background: rgba(255,255,255,0.25);
 }
 
-/* ---------- 標題 ---------- */
+/* 標題 */
 h1 {
-  text-align: center;
-  margin-top: 40px;
-  font-size: 2.5rem;
-  background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #0000ff, #6600cc, #ff3399);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin-top: 30px;
+  font-size: 2.6rem;
 }
 
-/* ---------- Start 按鈕 ---------- */
+/* Canvas */
+canvas {
+  margin-top: 20px;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* 按鈕 */
 #buttonStart {
-  display: block;
-  margin: 20px auto;
-  padding: 12px 30px;
-  font-size: 18px;
-  font-weight: bold;
-  background: linear-gradient(90deg, #ff6a00, #ee0979);
-  color: #fff;
+  margin-top: 20px;
+  padding: 12px 26px;
   border: none;
-  border-radius: 30px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 16px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: 0.3s;
 }
 
 #buttonStart:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-}
-
-/* ---------- Canvas ---------- */
-#canvas {
-  display: block;
-  margin: 20px auto;
-  background-color: #fff;
-  border: 4px solid #04AA6D;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-}
-
-/* 深色模式 Canvas */
-@media (prefers-color-scheme: dark) {
-  #canvas {
-    background-color: #1e1e1e;
-    border: 4px solid #ff6a00;
-  }
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(255,120,160,0.6);
 }
